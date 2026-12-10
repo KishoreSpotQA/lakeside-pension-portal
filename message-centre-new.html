@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New Message - Message Centre - Lakeside Pension Plan</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="message-centre.html">
+<main id="main" tabindex="-1">
+  <a href="message-centre.html" id="back-to-messages">Back to Messages</a>
+  <h1>New Message</h1>
+  <p class="lead">Send a secure message to the Member Support Team. We reply within 2 business days.</p>
+
+  <div id="message-status" role="status"></div>
+
+  <form id="message-form" novalidate>
+    <div class="error-summary" id="message-error-summary" role="alert" tabindex="-1" hidden></div>
+
+    <div class="field">
+      <span class="label" id="subject-label">Subject (required)</span>
+      <span class="error-text" id="subject-error" hidden></span>
+      <div class="combo" id="subject-combo">
+        <div role="combobox" id="subject" tabindex="0" class="combo-input placeholder" aria-required="true"
+             aria-labelledby="subject-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="subject-list">Select a subject</div>
+        <ul role="listbox" id="subject-list" class="combo-list" aria-labelledby="subject-label" hidden>
+          <li role="option" id="subject-opt-estimate" aria-selected="false">Pension estimate</li>
+          <li role="option" id="subject-opt-buyback" aria-selected="false">Buyback enquiry</li>
+          <li role="option" id="subject-opt-retirement" aria-selected="false" aria-disabled="true">Retirement application (unavailable)</li>
+          <li role="option" id="subject-opt-personal" aria-selected="false">Update personal information</li>
+          <li role="option" id="subject-opt-other" aria-selected="false">Other</li>
+        </ul>
+        <input type="hidden" name="subject" value="">
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="message">Message (max. 2,000 characters)</label>
+      <span class="error-text" id="message-error" hidden></span>
+      <textarea id="message" rows="10" maxlength="2000" aria-required="true" aria-describedby="message-count"></textarea>
+      <span class="counter" id="message-count" aria-live="polite">2,000 characters remaining</span>
+    </div>
+
+    <div class="field">
+      <span class="label" id="attach-label">Attachments</span>
+      <span class="hint" id="attach-hint">PDF only. Maximum 25 MB per file, up to 15 files.</span>
+      <button type="button" class="btn btn-secondary" id="attach-document" aria-describedby="attach-hint">Attach document</button>
+      <input type="file" id="file-input" accept="application/pdf,.pdf" multiple hidden>
+      <ul class="file-list" id="file-list" aria-labelledby="attach-label"></ul>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="send-message">Send</button>
+      <button type="button" class="btn btn-secondary" id="cancel-message">Cancel</button>
+    </div>
+  </form>
+</main>
+
+<div class="dialog-backdrop" id="discard-dialog-backdrop" hidden>
+  <div class="dialog" role="dialog" aria-modal="true" aria-labelledby="discard-title" aria-describedby="discard-desc" id="discard-dialog">
+    <h2 id="discard-title">Discard this message?</h2>
+    <p id="discard-desc">Your message will not be sent and what you have written will be lost.</p>
+    <div class="actions">
+      <button type="button" class="btn btn-secondary" id="dialog-keep">Keep editing</button>
+      <button type="button" class="btn btn-primary" id="dialog-discard">Discard</button>
+    </div>
+  </div>
+</div>
+
+<script src="assets/app.js"></script>
+<script>
+window.pageInit = function () {
+  var L = window.LPP;
+  var $ = function (id) { return document.getElementById(id); };
+  var subject = new L.Combo($('subject-combo'));
+  var files = [];
+
+  // Message counter
+  var msg = $('message');
+  function updateCount() {
+    var left = 2000 - msg.value.length;
+    $('message-count').textContent = left.toLocaleString('en-CA') + ' characters remaining';
+  }
+  msg.addEventListener('input', updateCount);
+
+  // D6 keyboard trap: Tab and Shift+Tab cannot leave the Message field
+  if (L.has('trap')) {
+    msg.addEventListener('keydown', function (e) {
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        var s = msg.selectionStart;
+        msg.value = msg.value.slice(0, s) + '\t' + msg.value.slice(msg.selectionEnd);
+        msg.selectionStart = msg.selectionEnd = s + 1;
+        updateCount();
+      }
+    });
+  }
+
+  // Attachments
+  $('attach-document').addEventListener('click', function () { $('file-input').click(); });
+  $('file-input').addEventListener('change', function () {
+    Array.prototype.forEach.call($('file-input').files, function (f) { if (files.length < 15) files.push(f.name); });
+    $('file-input').value = '';
+    renderFiles();
+  });
+  function renderFiles() {
+    var ul = $('file-list');
+    ul.innerHTML = '';
+    files.forEach(function (name, i) {
+      var li = document.createElement('li');
+      li.innerHTML = '<span></span><button type="button" class="btn-link">Remove</button>';
+      li.querySelector('span').textContent = name;
+      var b = li.querySelector('button');
+      b.setAttribute('aria-label', 'Remove ' + name);
+      b.addEventListener('click', function () { files.splice(i, 1); renderFiles(); $('attach-document').focus(); });
+      ul.appendChild(li);
+    });
+  }
+
+  // Send
+  $('message-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errors = [];
+    var es = subject.value() ? '' : 'Select a subject.';
+    var em = msg.value.trim() ? '' : 'Enter a message.';
+    L.setError('subject', es); if (es) errors.push(['subject', es]);
+    L.setError('message', em); if (em) errors.push(['message', em]);
+    L.applyContrastDefect();
+    if (errors.length) { L.showSummary('message-error-summary', errors); return; }
+    L.showSummary('message-error-summary', []);
+    $('message-status').innerHTML = '<div class="banner-success" id="message-success">Your message has been sent.</div>';
+    $('message-form').reset(); files = []; renderFiles(); updateCount();
+    subject.options.forEach(function (o) { o.setAttribute('aria-selected', 'false'); });
+    subject.input.textContent = 'Select a subject'; subject.input.classList.add('placeholder'); subject.hidden.value = '';
+    $('back-to-messages').focus();
+  });
+
+  // Discard dialog with a managed focus loop. Escape closes it.
+  var backdrop = $('discard-dialog-backdrop');
+  function openDialog() {
+    backdrop.hidden = false;
+    $('main').setAttribute('aria-hidden', 'true');
+    $('dialog-keep').focus();
+  }
+  function closeDialog() {
+    backdrop.hidden = true;
+    $('main').removeAttribute('aria-hidden');
+    $('cancel-message').focus();
+  }
+  $('cancel-message').addEventListener('click', openDialog);
+  $('dialog-keep').addEventListener('click', closeDialog);
+  $('dialog-discard').addEventListener('click', function () { window.location.href = 'message-centre.html' + window.location.search; });
+  backdrop.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') { e.preventDefault(); closeDialog(); return; }
+    if (e.key === 'Tab') {
+      var first = $('dialog-keep'), last = $('dialog-discard');
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+};
+</script>
+</body>
+</html>

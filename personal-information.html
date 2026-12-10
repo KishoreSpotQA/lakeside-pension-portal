@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Personal Information - Lakeside Pension Plan</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="personal-information.html">
+<main id="main" tabindex="-1">
+  <h1>Personal Information</h1>
+  <p class="lead">Review and update the details we hold for you.</p>
+
+  <section class="panel" aria-labelledby="personal-details-heading">
+    <h2 id="personal-details-heading">Personal details</h2>
+    <dl class="view" style="margin-top:12px">
+      <dt>Name</dt><dd>Alex Morgan</dd>
+      <dt>Member number</dt><dd>LPP-000123</dd>
+      <dt>Date of birth</dt><dd>14 March 1968</dd>
+    </dl>
+  </section>
+
+  <section class="section" id="contact-information" aria-labelledby="contact-heading">
+    <div class="section-head">
+      <h2 id="contact-heading">Contact Information</h2>
+      <button type="button" class="btn btn-secondary" id="change-contact" aria-label="Change contact information">Change</button>
+    </div>
+
+    <div id="contact-status" role="status"></div>
+
+    <!-- View mode -->
+    <dl class="view" id="contact-view">
+      <dt>Preferred delivery method</dt><dd id="view-delivery"></dd>
+      <dt>Mailing address</dt><dd id="view-address"></dd>
+      <dt>Preferred phone</dt><dd id="view-phone-pref"></dd>
+      <dt>Day phone</dt><dd id="view-day-phone"></dd>
+      <dt>Work phone</dt><dd id="view-work-phone"></dd>
+      <dt>Mobile phone</dt><dd id="view-mobile-phone"></dd>
+      <dt>Personal email</dt><dd id="view-personal-email"></dd>
+      <dt>Work email</dt><dd id="view-work-email"></dd>
+    </dl>
+
+    <!-- Edit mode -->
+    <form id="contact-form" novalidate hidden>
+      <div class="error-summary" id="contact-error-summary" role="alert" tabindex="-1" hidden></div>
+
+      <div class="field" id="field-delivery">
+        <span class="label" id="delivery-method-label">Preferred delivery method</span>
+        <div class="combo" id="delivery-combo">
+          <div role="combobox" id="delivery-method" tabindex="0" class="combo-input"
+               aria-labelledby="delivery-method-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="delivery-method-list"></div>
+          <ul role="listbox" id="delivery-method-list" class="combo-list" aria-labelledby="delivery-method-label" hidden>
+            <li role="option" id="delivery-opt-online" data-value="Online" aria-selected="false">Online</li>
+            <li role="option" id="delivery-opt-mailing" data-value="Mailing" aria-selected="false">Mailing</li>
+          </ul>
+          <input type="hidden" name="delivery" value="">
+        </div>
+      </div>
+
+      <h3>Mailing address</h3>
+      <div class="field">
+        <label for="address-line1">Address line 1</label>
+        <span class="error-text" id="address-line1-error" hidden></span>
+        <input type="text" id="address-line1" autocomplete="address-line1" required>
+      </div>
+      <div class="field">
+        <label for="address-line2" data-defect-contrast>Address line 2 (optional)</label>
+        <input type="text" id="address-line2" autocomplete="address-line2">
+      </div>
+      <div class="row" id="address-row">
+        <div class="field" id="field-city">
+          <label for="city">City</label>
+          <span class="error-text" id="city-error" hidden></span>
+          <input type="text" id="city" autocomplete="address-level2" required>
+        </div>
+        <div class="field" id="field-province">
+          <label for="province">Province or state</label>
+          <input type="text" id="province" autocomplete="address-level1">
+        </div>
+        <div class="field" id="field-postal">
+          <label for="postal-code">Postal code</label>
+          <span class="hint" id="postal-code-hint" data-defect-contrast>For example A1A 1A1</span>
+          <span class="error-text" id="postal-code-error" hidden></span>
+          <input type="text" id="postal-code" class="short" autocomplete="postal-code" aria-describedby="postal-code-hint" required>
+        </div>
+      </div>
+      <div class="field" id="field-country">
+        <span class="label" id="country-label">Country</span>
+        <div class="combo" id="country-combo">
+          <div role="combobox" id="country" tabindex="0" class="combo-input"
+               aria-labelledby="country-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-list"></div>
+          <ul role="listbox" id="country-list" class="combo-list" aria-labelledby="country-label" hidden>
+            <li role="option" id="country-opt-ca" data-value="Canada" aria-selected="false">Canada</li>
+            <li role="option" id="country-opt-us" data-value="United States" aria-selected="false">United States</li>
+            <li role="option" id="country-opt-uk" data-value="United Kingdom" aria-selected="false">United Kingdom</li>
+            <li role="option" id="country-opt-in" data-value="India" aria-selected="false">India</li>
+          </ul>
+          <input type="hidden" name="country" value="">
+        </div>
+      </div>
+
+      <h3>Phone</h3>
+      <fieldset id="phone-pref-group">
+        <legend>Preferred phone</legend>
+        <span class="radio"><input type="radio" id="phone-pref-day" name="phonePref" value="Day"><label for="phone-pref-day">Day</label></span>
+        <span class="radio"><input type="radio" id="phone-pref-work" name="phonePref" value="Work"><label for="phone-pref-work">Work</label></span>
+        <span class="radio"><input type="radio" id="phone-pref-mobile" name="phonePref" value="Mobile"><label for="phone-pref-mobile">Mobile</label></span>
+      </fieldset>
+      <div class="row">
+        <div class="field">
+          <label for="day-phone">Day phone</label>
+          <span class="error-text" id="day-phone-error" hidden></span>
+          <input type="tel" id="day-phone" autocomplete="tel">
+        </div>
+        <div class="field">
+          <label for="day-phone-ext">Day phone extension</label>
+          <input type="text" id="day-phone-ext" class="short" inputmode="numeric">
+        </div>
+      </div>
+      <div class="row">
+        <div class="field">
+          <label for="work-phone">Work phone</label>
+          <input type="tel" id="work-phone">
+        </div>
+        <div class="field">
+          <label for="work-phone-ext">Work phone extension</label>
+          <input type="text" id="work-phone-ext" class="short" inputmode="numeric">
+        </div>
+      </div>
+      <div class="field">
+        <label for="mobile-phone">Mobile phone</label>
+        <input type="tel" id="mobile-phone">
+      </div>
+
+      <h3>Email</h3>
+      <div class="field">
+        <label for="personal-email">Personal email</label>
+        <span class="error-text" id="personal-email-error" hidden></span>
+        <input type="email" id="personal-email" autocomplete="email">
+      </div>
+      <div class="field">
+        <label for="work-email">Work email</label>
+        <span class="hint" id="work-email-hint">Contact your employer to change your work email.</span>
+        <input type="email" id="work-email" readonly aria-describedby="work-email-hint">
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn btn-primary" id="save-contact">Save</button>
+        <button type="button" class="btn btn-secondary" id="cancel-contact">Cancel</button>
+      </div>
+    </form>
+  </section>
+</main>
+<script src="assets/app.js"></script>
+<script>
+window.pageInit = function () {
+  var L = window.LPP;
+  var state = {
+    delivery: 'Online', line1: '125 Harbour Street', line2: 'Unit 4', city: 'Toronto', province: 'Ontario',
+    postal: 'M5J 2L2', country: 'Canada', phonePref: 'Day', dayPhone: '416 555 0100', dayExt: '',
+    workPhone: '416 555 0142', workExt: '210', mobile: '647 555 0188',
+    personalEmail: 'alex.morgan@example.com', workEmail: 'alex.morgan@employer.example'
+  };
+  var $ = function (id) { return document.getElementById(id); };
+  var delivery = new L.Combo($('delivery-combo'));
+  var country = new L.Combo($('country-combo'), { keyboardDisabled: L.has('dropdown') });
+
+  // Defects
+  if (L.has('order')) { var row = $('address-row'); row.insertBefore($('field-postal'), $('field-city')); }
+  if (L.has('skip')) { $('work-phone-ext').setAttribute('tabindex', '-1'); }
+  if (L.has('outline')) { $('personal-email').classList.add('defect-no-outline'); $('save-contact').classList.add('defect-no-outline'); }
+  if (L.has('focuscolour')) { $('country').classList.add('defect-focus-colour'); }
+
+  function render() {
+    $('view-delivery').textContent = state.delivery;
+    $('view-address').textContent = [state.line1, state.line2, state.city, state.province, state.postal, state.country].filter(Boolean).join(', ');
+    $('view-phone-pref').textContent = state.phonePref;
+    $('view-day-phone').textContent = state.dayPhone + (state.dayExt ? ' ext. ' + state.dayExt : '');
+    $('view-work-phone').textContent = state.workPhone + (state.workExt ? ' ext. ' + state.workExt : '');
+    $('view-mobile-phone').textContent = state.mobile;
+    $('view-personal-email').textContent = state.personalEmail;
+    $('view-work-email').textContent = state.workEmail;
+  }
+  function fill() {
+    delivery.setValue(state.delivery);
+    $('address-line1').value = state.line1; $('address-line2').value = state.line2; $('city').value = state.city;
+    $('province').value = state.province; $('postal-code').value = state.postal; country.setValue(state.country);
+    document.querySelector('input[name="phonePref"][value="' + state.phonePref + '"]').checked = true;
+    $('day-phone').value = state.dayPhone; $('day-phone-ext').value = state.dayExt; $('work-phone').value = state.workPhone;
+    $('work-phone-ext').value = state.workExt; $('mobile-phone').value = state.mobile;
+    $('personal-email').value = state.personalEmail; $('work-email').value = state.workEmail;
+    ['address-line1', 'city', 'postal-code', 'day-phone', 'personal-email'].forEach(function (f) { L.setError(f, ''); });
+    L.showSummary('contact-error-summary', []);
+  }
+  function toView(focusChange) {
+    $('contact-form').hidden = true; $('contact-view').hidden = false; $('change-contact').hidden = false;
+    render();
+    if (focusChange) $('change-contact').focus();
+  }
+  function toEdit() {
+    $('contact-status').innerHTML = '';
+    fill();
+    $('contact-view').hidden = true; $('change-contact').hidden = true; $('contact-form').hidden = false;
+    $('delivery-method').focus();
+  }
+  function validate() {
+    var errors = [];
+    var v = function (id) { return $(id).value.trim(); };
+    var e1 = v('address-line1') ? '' : 'Enter address line 1.';
+    var e2 = v('city') ? '' : 'Enter a city.';
+    var pc = v('postal-code'), e3 = '';
+    if (!pc) e3 = 'Enter a postal code.';
+    else if (country.value() === 'Canada' && !/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(pc)) e3 = 'Enter a postal code in the format A1A 1A1.';
+    var dp = v('day-phone').replace(/\D/g, ''), e4 = '';
+    if (!dp) e4 = 'Enter a day phone number.';
+    else if (dp.length !== 10) e4 = 'Enter a 10-digit phone number, for example 416 555 0123.';
+    var em = v('personal-email'), e5 = '';
+    if (em && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)) e5 = 'Enter an email address in the format name@example.com.';
+    [['address-line1', e1], ['city', e2], ['postal-code', e3], ['day-phone', e4], ['personal-email', e5]].forEach(function (p) {
+      L.setError(p[0], p[1]); if (p[1]) errors.push(p);
+    });
+    L.applyContrastDefect();
+    return errors;
+  }
+
+  $('change-contact').addEventListener('click', toEdit);
+  $('cancel-contact').addEventListener('click', function () { toView(true); });
+  $('contact-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errors = validate();
+    if (errors.length) { L.showSummary('contact-error-summary', errors); return; }
+    L.showSummary('contact-error-summary', []);
+    state.delivery = delivery.value(); state.line1 = $('address-line1').value.trim(); state.line2 = $('address-line2').value.trim();
+    state.city = $('city').value.trim(); state.province = $('province').value.trim(); state.postal = $('postal-code').value.trim().toUpperCase();
+    state.country = country.value(); state.phonePref = document.querySelector('input[name="phonePref"]:checked').value;
+    state.dayPhone = $('day-phone').value.trim(); state.dayExt = $('day-phone-ext').value.trim();
+    state.workPhone = $('work-phone').value.trim(); state.workExt = $('work-phone-ext').value.trim();
+    state.mobile = $('mobile-phone').value.trim(); state.personalEmail = $('personal-email').value.trim();
+    toView(true);
+    $('contact-status').innerHTML = '<div class="banner-success" id="contact-success">Your contact information has been updated.</div>';
+  });
+  toView(false);
+};
+</script>
+</body>
+</html>
