@@ -16,14 +16,16 @@
     dropdown: 'D8 Country dropdown does not open with the keyboard',
     names: 'D9 wrong or missing accessible names and states (both extensions named "Ext", Change button, Country, Work email read-only)',
     errors: 'D10 errors and success message not exposed to screen readers (Personal Information)',
-    structure: 'D11 page language, page title and Contact Information heading missing (Personal Information)'
+    structure: 'D11 page language, page title and Contact Information heading missing (Personal Information)',
+    jump: 'D12 Tab order jumps on the address fields: from City, Tab goes to Postal code, then Province or state (Personal Information and New member registration)'
   };
+  var EXTRA_DEFECTS = ['jump']; // on request only, not part of defects=all
 
   function readDefects() {
     var raw = new URLSearchParams(window.location.search).get('defects');
     if (!raw) return [];
     if (raw === 'all') return ALL_DEFECTS.slice();
-    return raw.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return ALL_DEFECTS.indexOf(s) !== -1; });
+    return raw.split(',').map(function (s) { return s.trim(); }).filter(function (s) { return ALL_DEFECTS.indexOf(s) !== -1 || EXTRA_DEFECTS.indexOf(s) !== -1; });
   }
   var defects = readDefects();
   function has(d) { return defects.indexOf(d) !== -1; }
@@ -267,4 +269,18 @@
   document.addEventListener('DOMContentLoaded', fit);
   new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
   fit();
+})();
+
+// D12 jump (2026-12-10): a script moves focus to the wrong field when Tab is pressed on the address fields,
+// so focus goes City > Postal code > Province or state > Country instead of the displayed order. Shift+Tab mirrors it.
+(function () {
+  if (!window.LPP || !window.LPP.has('jump')) return;
+  var F = { 'city': 'postal-code', 'postal-code': 'province', 'province': 'country' };
+  var B = { 'country': 'province', 'province': 'postal-code', 'postal-code': 'city' };
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Tab' || e.altKey || e.ctrlKey || e.metaKey) return;
+    var a = document.activeElement, m = e.shiftKey ? B : F;
+    var t = a && m[a.id] && document.getElementById(m[a.id]);
+    if (t && t.offsetParent !== null) { e.preventDefault(); t.focus(); }
+  }, true);
 })();
