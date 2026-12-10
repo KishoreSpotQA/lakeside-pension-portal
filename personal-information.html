@@ -178,6 +178,35 @@ window.pageInit = function () {
     $('country').removeAttribute('aria-labelledby');
     $('work-email').removeAttribute('readonly');
   }
+  // D10 errors: error summary and success message not announced, focus not moved, two fields not marked invalid
+  if (L.has('errors')) {
+    $('contact-error-summary').removeAttribute('role');
+    $('contact-status').removeAttribute('role');
+    var baseSetError = L.setError, baseShowSummary = L.showSummary;
+    L.setError = function (f, m) {
+      baseSetError(f, m);
+      if (m && (f === 'day-phone' || f === 'personal-email')) {
+        var el = $(f);
+        el.removeAttribute('aria-invalid');
+        var ids = (el.getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== f + '-error'; });
+        if (ids.length) { el.setAttribute('aria-describedby', ids.join(' ')); } else { el.removeAttribute('aria-describedby'); }
+      }
+    };
+    L.showSummary = function (id, errs) {
+      var was = document.activeElement;
+      baseShowSummary(id, errs);
+      if (errs.length && was) { was.focus(); }
+    };
+  }
+  // D11 structure: no page language, page title does not describe the page, Contact Information is not a heading
+  if (L.has('structure')) {
+    document.documentElement.removeAttribute('lang');
+    document.title = 'Lakeside Pension Plan';
+    var h = $('contact-heading'), cs = getComputedStyle(h), d = document.createElement('div');
+    d.id = h.id; d.className = h.className; d.textContent = h.textContent;
+    ['fontSize', 'fontWeight', 'fontFamily', 'color', 'margin', 'lineHeight'].forEach(function (k) { d.style[k] = cs[k]; });
+    h.parentNode.replaceChild(d, h);
+  }
 
   function render() {
     $('view-delivery').textContent = state.delivery;
