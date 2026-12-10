@@ -252,3 +252,19 @@
     applyContrastDefect();
   });
 })();
+
+// Pinned header (2026-12-10): keep focused fields clear of it, and unpin it when it would cover too much of the window.
+(function () {
+  function fit() {
+    var h = document.querySelector('.site-header'); if (!h) return;
+    var root = document.documentElement;
+    var v = h.offsetHeight + 'px';
+    if (root.style.getPropertyValue('--header-h') !== v) root.style.setProperty('--header-h', v);
+    var tooBig = h.getBoundingClientRect().height > window.innerHeight * 0.25 || window.innerWidth < 600;
+    root.classList.toggle('header-unpinned', tooBig);
+  }
+  window.addEventListener('resize', fit);
+  document.addEventListener('DOMContentLoaded', fit);
+  new MutationObserver(fit).observe(document.documentElement, { attributes: true, attributeFilter: ['style'] });
+  fit();
+})();

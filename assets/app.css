@@ -172,3 +172,11 @@ table.conversations th { background: #EAF0F7; }
 .error-summary { border-radius: 8px; background: #FFFFFF; }
 
 .site-footer { background: #EAF0F7; border-top: 1px solid #D5DEEA; }
+
+/* Pinned header (2026-12-10). The header and main menu stay at the top while the page scrolls.
+   scroll-padding-top keeps a focused field clear of the header (WCAG 2.4.11).
+   app.js unpins the header when it would take more than a quarter of the window (high zoom, small screens). */
+.site-header { position: sticky; top: 0; z-index: 30; }
+html { scroll-padding-top: calc(var(--header-h, 0px) + 16px); }
+html.header-unpinned .site-header { position: relative; }
+html.header-unpinned { scroll-padding-top: 16px; }
