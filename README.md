@@ -5,6 +5,7 @@ A small, fictional pension member portal for demonstrating automated accessibili
 ## Pages
 - `personal-information.html`: Contact Information with a Change button and an edit form (dropdowns, address, phones, emails, Save, Cancel)
 - `message-centre-new.html`: New Message form (Subject dropdown, Message, Attach document, Send, Cancel) and a discard dialog
+- `register.html`: New member registration, a blank form (optional extra, linked from Home)
 - `index.html`, `message-centre.html`, `retirement.html`, `documents.html`: supporting pages
 
 ## Defect mode

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>New member registration - Lakeside Pension Plan</title>
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body data-page="register.html">
+<main id="main" tabindex="-1">
+  <h1>New member registration</h1>
+  <p class="lead">Register as a new member of the plan. All fields are required unless marked optional.</p>
+
+  <div id="register-status" role="status"></div>
+
+  <form id="register-form" novalidate>
+    <div class="error-summary" id="register-error-summary" role="alert" tabindex="-1" hidden></div>
+
+    <h2>About you</h2>
+    <div class="row">
+      <div class="field">
+        <label for="first-name">First name</label>
+        <span class="error-text" id="first-name-error" hidden></span>
+        <input type="text" id="first-name" autocomplete="given-name">
+      </div>
+      <div class="field">
+        <label for="last-name">Last name</label>
+        <span class="error-text" id="last-name-error" hidden></span>
+        <input type="text" id="last-name" autocomplete="family-name">
+      </div>
+    </div>
+    <div class="field">
+      <label for="date-of-birth">Date of birth</label>
+      <span class="hint" id="date-of-birth-hint" data-defect-contrast>For example 14/03/1968</span>
+      <span class="error-text" id="date-of-birth-error" hidden></span>
+      <input type="text" id="date-of-birth" class="short" autocomplete="bday" aria-describedby="date-of-birth-hint">
+    </div>
+
+    <h2>Contact details</h2>
+    <div class="field">
+      <label for="email">Email</label>
+      <span class="error-text" id="email-error" hidden></span>
+      <input type="email" id="email" autocomplete="email">
+    </div>
+    <div class="row">
+      <div class="field">
+        <label for="phone">Phone</label>
+        <span class="error-text" id="phone-error" hidden></span>
+        <input type="tel" id="phone" autocomplete="tel">
+      </div>
+      <div class="field">
+        <label for="phone-ext" data-defect-contrast>Phone extension (optional)</label>
+        <input type="text" id="phone-ext" class="short" inputmode="numeric">
+      </div>
+    </div>
+
+    <h2>Mailing address</h2>
+    <div class="field">
+      <label for="address-line1">Address line 1</label>
+      <span class="error-text" id="address-line1-error" hidden></span>
+      <input type="text" id="address-line1" autocomplete="address-line1">
+    </div>
+    <div class="row" id="address-row">
+      <div class="field" id="field-city">
+        <label for="city">City</label>
+        <span class="error-text" id="city-error" hidden></span>
+        <input type="text" id="city" autocomplete="address-level2">
+      </div>
+      <div class="field" id="field-province">
+        <label for="province">Province or state (optional)</label>
+        <input type="text" id="province" autocomplete="address-level1">
+      </div>
+      <div class="field" id="field-postal">
+        <label for="postal-code">Postal code</label>
+        <span class="hint" id="postal-code-hint" data-defect-contrast>For example A1A 1A1</span>
+        <span class="error-text" id="postal-code-error" hidden></span>
+        <input type="text" id="postal-code" class="short" autocomplete="postal-code" aria-describedby="postal-code-hint">
+      </div>
+    </div>
+    <div class="field" id="field-country">
+      <span class="label" id="country-label">Country</span>
+      <div class="combo" id="country-combo">
+        <div role="combobox" id="country" tabindex="0" class="combo-input"
+             aria-labelledby="country-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="country-list"></div>
+        <ul role="listbox" id="country-list" class="combo-list" aria-labelledby="country-label" hidden>
+          <li role="option" id="country-opt-ca" data-value="Canada" aria-selected="false">Canada</li>
+          <li role="option" id="country-opt-us" data-value="United States" aria-selected="false">United States</li>
+          <li role="option" id="country-opt-uk" data-value="United Kingdom" aria-selected="false">United Kingdom</li>
+          <li role="option" id="country-opt-in" data-value="India" aria-selected="false">India</li>
+        </ul>
+        <input type="hidden" name="country" value="">
+      </div>
+    </div>
+
+    <h2>Preferences</h2>
+    <div class="field" id="field-delivery">
+      <span class="label" id="delivery-method-label">Preferred delivery method</span>
+      <div class="combo" id="delivery-combo">
+        <div role="combobox" id="delivery-method" tabindex="0" class="combo-input"
+             aria-labelledby="delivery-method-label" aria-haspopup="listbox" aria-expanded="false" aria-controls="delivery-method-list"></div>
+        <ul role="listbox" id="delivery-method-list" class="combo-list" aria-labelledby="delivery-method-label" hidden>
+          <li role="option" id="delivery-opt-online" data-value="Online" aria-selected="false">Online</li>
+          <li role="option" id="delivery-opt-mailing" data-value="Mailing" aria-selected="false">Mailing</li>
+        </ul>
+        <input type="hidden" name="delivery" value="">
+      </div>
+    </div>
+    <div class="field">
+      <span class="error-text" id="terms-error" hidden></span>
+      <span class="radio"><input type="checkbox" id="terms"><label for="terms">I confirm the information is correct and agree to the plan terms</label></span>
+    </div>
+
+    <div class="actions">
+      <button type="submit" class="btn btn-primary" id="submit-registration">Submit registration</button>
+      <button type="button" class="btn btn-secondary" id="clear-registration">Clear form</button>
+    </div>
+  </form>
+</main>
+<script src="assets/app.js"></script>
+<script>
+window.pageInit = function () {
+  var L = window.LPP;
+  var $ = function (id) { return document.getElementById(id); };
+  var country = new L.Combo($('country-combo'), { keyboardDisabled: L.has('dropdown') });
+  var delivery = new L.Combo($('delivery-combo'));
+
+  // Defects (same codes as the other pages)
+  if (L.has('order')) { $('address-row').insertBefore($('field-postal'), $('field-city')); }
+  if (L.has('skip')) { $('phone-ext').setAttribute('tabindex', '-1'); }
+  if (L.has('outline')) { $('email').classList.add('defect-no-outline'); $('submit-registration').classList.add('defect-no-outline'); }
+  if (L.has('focuscolour')) { $('country').classList.add('defect-focus-colour'); }
+
+  function reset() {
+    $('register-form').reset();
+    country.setValue('Canada');
+    delivery.setValue('Online');
+    ['first-name', 'last-name', 'date-of-birth', 'email', 'phone', 'address-line1', 'city', 'postal-code', 'terms'].forEach(function (f) { L.setError(f, ''); });
+    L.showSummary('register-error-summary', []);
+  }
+
+  function validate() {
+    var v = function (id) { return $(id).value.trim(); };
+    var checks = [
+      ['first-name', v('first-name') ? '' : 'Enter your first name.'],
+      ['last-name', v('last-name') ? '' : 'Enter your last name.'],
+      ['date-of-birth', /^\d{2}\/\d{2}\/\d{4}$/.test(v('date-of-birth')) ? '' : 'Enter your date of birth in the format DD/MM/YYYY.'],
+      ['email', /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('email')) ? '' : 'Enter an email address in the format name@example.com.'],
+      ['phone', v('phone').replace(/\D/g, '').length === 10 ? '' : 'Enter a 10-digit phone number, for example 416 555 0123.'],
+      ['address-line1', v('address-line1') ? '' : 'Enter address line 1.'],
+      ['city', v('city') ? '' : 'Enter a city.'],
+      ['postal-code', !v('postal-code') ? 'Enter a postal code.' :
+        (country.value() === 'Canada' && !/^[A-Za-z]\d[A-Za-z][ -]?\d[A-Za-z]\d$/.test(v('postal-code')) ? 'Enter a postal code in the format A1A 1A1.' : '')],
+      ['terms', $('terms').checked ? '' : 'Confirm that the information is correct and that you agree to the plan terms.']
+    ];
+    var errors = [];
+    checks.forEach(function (c) { L.setError(c[0], c[1]); if (c[1]) errors.push(c); });
+    L.applyContrastDefect();
+    return errors;
+  }
+
+  $('register-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var errors = validate();
+    if (errors.length) { L.showSummary('register-error-summary', errors); return; }
+    L.showSummary('register-error-summary', []);
+    $('register-status').innerHTML = '<div class="banner-success" id="register-success" tabindex="-1">Registration received. Your member number is LPP-000456.</div>';
+    reset();
+    $('register-success').focus();
+  });
+  $('clear-registration').addEventListener('click', function () {
+    reset();
+    $('register-status').innerHTML = '';
+    $('first-name').focus();
+  });
+  reset();
+};
+</script>
+</body>
+</html>
