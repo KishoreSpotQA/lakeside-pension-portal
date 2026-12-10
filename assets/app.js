@@ -1,10 +1,10 @@
 /* Lakeside Pension Plan sample member portal.
    Fictional demo app for accessibility test automation.
-   Defect mode: add ?defects=all or ?defects=order,skip,outline,focuscolour,contrast,trap,obscured,dropdown,names */
+   Defect mode: add ?defects=all or ?defects=order,skip,outline,focuscolour,contrast,trap,obscured,dropdown,names,errors,structure */
 (function () {
   'use strict';
 
-  var ALL_DEFECTS = ['order', 'skip', 'outline', 'focuscolour', 'contrast', 'trap', 'obscured', 'dropdown', 'names'];
+  var ALL_DEFECTS = ['order', 'skip', 'outline', 'focuscolour', 'contrast', 'trap', 'obscured', 'dropdown', 'names', 'errors', 'structure'];
   var DEFECT_LABELS = {
     order: 'D1 tab order differs from visual order (Postal code)',
     skip: 'D2 Work phone extension not reachable by keyboard',
@@ -14,7 +14,9 @@
     trap: 'D6 keyboard trap in Message field',
     obscured: 'D7 cookie banner hides focused Send and Cancel (New Message page)',
     dropdown: 'D8 Country dropdown does not open with the keyboard',
-    names: 'D9 wrong or missing accessible names and states (both extensions named "Ext", Change button, Country, Work email read-only)'
+    names: 'D9 wrong or missing accessible names and states (both extensions named "Ext", Change button, Country, Work email read-only)',
+    errors: 'D10 errors and success message not exposed to screen readers (Personal Information)',
+    structure: 'D11 page language, page title and Contact Information heading missing (Personal Information)'
   };
 
   function readDefects() {
