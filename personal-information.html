@@ -110,7 +110,7 @@
         <div class="field">
           <label for="day-phone">Day phone</label>
           <span class="error-text" id="day-phone-error" hidden></span>
-          <input type="tel" id="day-phone" autocomplete="tel">
+          <input type="tel" id="day-phone" autocomplete="tel" required>
         </div>
         <div class="field">
           <label for="day-phone-ext">Day phone extension</label>
@@ -170,6 +170,14 @@ window.pageInit = function () {
   if (L.has('skip')) { $('work-phone-ext').setAttribute('tabindex', '-1'); }
   if (L.has('outline')) { $('personal-email').classList.add('defect-no-outline'); $('save-contact').classList.add('defect-no-outline'); }
   if (L.has('focuscolour')) { $('country').classList.add('defect-focus-colour'); }
+  // D9 names: what a screen reader reads from is wrong or missing
+  if (L.has('names')) {
+    document.querySelector('label[for="day-phone-ext"]').textContent = 'Ext';
+    document.querySelector('label[for="work-phone-ext"]').textContent = 'Ext';
+    $('change-contact').removeAttribute('aria-label');
+    $('country').removeAttribute('aria-labelledby');
+    $('work-email').removeAttribute('readonly');
+  }
 
   function render() {
     $('view-delivery').textContent = state.delivery;
