@@ -21,32 +21,32 @@
       <div class="field">
         <label for="first-name">First name</label>
         <span class="error-text" id="first-name-error" hidden></span>
-        <input type="text" id="first-name" autocomplete="given-name">
+        <input type="text" id="first-name" required autocomplete="given-name">
       </div>
       <div class="field">
         <label for="last-name">Last name</label>
         <span class="error-text" id="last-name-error" hidden></span>
-        <input type="text" id="last-name" autocomplete="family-name">
+        <input type="text" id="last-name" required autocomplete="family-name">
       </div>
     </div>
     <div class="field">
       <label for="date-of-birth">Date of birth</label>
       <span class="hint" id="date-of-birth-hint" data-defect-contrast>For example 14/03/1968</span>
       <span class="error-text" id="date-of-birth-error" hidden></span>
-      <input type="text" id="date-of-birth" class="short" autocomplete="bday" aria-describedby="date-of-birth-hint">
+      <input type="text" id="date-of-birth" required class="short" autocomplete="bday" aria-describedby="date-of-birth-hint">
     </div>
 
     <h2>Contact details</h2>
     <div class="field">
       <label for="email">Email</label>
       <span class="error-text" id="email-error" hidden></span>
-      <input type="email" id="email" autocomplete="email">
+      <input type="email" id="email" required autocomplete="email">
     </div>
     <div class="row">
       <div class="field">
         <label for="phone">Phone</label>
         <span class="error-text" id="phone-error" hidden></span>
-        <input type="tel" id="phone" autocomplete="tel">
+        <input type="tel" id="phone" required autocomplete="tel">
       </div>
       <div class="field">
         <label for="phone-ext" data-defect-contrast>Phone extension (optional)</label>
@@ -58,13 +58,13 @@
     <div class="field">
       <label for="address-line1">Address line 1</label>
       <span class="error-text" id="address-line1-error" hidden></span>
-      <input type="text" id="address-line1" autocomplete="address-line1">
+      <input type="text" id="address-line1" required autocomplete="address-line1">
     </div>
     <div class="row" id="address-row">
       <div class="field" id="field-city">
         <label for="city">City</label>
         <span class="error-text" id="city-error" hidden></span>
-        <input type="text" id="city" autocomplete="address-level2">
+        <input type="text" id="city" required autocomplete="address-level2">
       </div>
       <div class="field" id="field-province">
         <label for="province">Province or state (optional)</label>
@@ -74,7 +74,7 @@
         <label for="postal-code">Postal code</label>
         <span class="hint" id="postal-code-hint" data-defect-contrast>For example A1A 1A1</span>
         <span class="error-text" id="postal-code-error" hidden></span>
-        <input type="text" id="postal-code" class="short" autocomplete="postal-code" aria-describedby="postal-code-hint">
+        <input type="text" id="postal-code" required class="short" autocomplete="postal-code" aria-describedby="postal-code-hint">
       </div>
     </div>
     <div class="field" id="field-country">
@@ -107,7 +107,7 @@
     </div>
     <div class="field">
       <span class="error-text" id="terms-error" hidden></span>
-      <span class="radio"><input type="checkbox" id="terms"><label for="terms">I confirm the information is correct and agree to the plan terms</label></span>
+      <span class="radio"><input type="checkbox" id="terms" required><label for="terms">I confirm the information is correct and agree to the plan terms</label></span>
     </div>
 
     <div class="actions">
@@ -129,6 +129,12 @@ window.pageInit = function () {
   if (L.has('skip')) { $('phone-ext').setAttribute('tabindex', '-1'); }
   if (L.has('outline')) { $('email').classList.add('defect-no-outline'); $('submit-registration').classList.add('defect-no-outline'); }
   if (L.has('focuscolour')) { $('country').classList.add('defect-focus-colour'); }
+  if (L.has('names')) { $('phone').removeAttribute('required'); document.querySelector('label[for="last-name"]').removeAttribute('for'); }
+  if (L.has('errors')) {
+    $('register-error-summary').removeAttribute('role');
+    var setErr = L.setError;
+    L.setError = function (f, m) { setErr(f, m); if (f === 'email' || f === 'terms') { $(f).removeAttribute('aria-invalid'); var d = ($(f).getAttribute('aria-describedby') || '').split(/\s+/).filter(function (x) { return x && x !== f + '-error'; }); if (d.length) $(f).setAttribute('aria-describedby', d.join(' ')); else $(f).removeAttribute('aria-describedby'); } };
+  }
 
   function reset() {
     $('register-form').reset();
