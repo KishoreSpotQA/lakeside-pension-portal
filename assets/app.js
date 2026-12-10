@@ -35,6 +35,23 @@
     ['message-centre.html', 'Message Centre']
   ];
 
+  /* Visual only: wrap the page's opening heading (and a leading link or lead text) in a header band.
+     Moves no focusable element out of DOM order. */
+  function buildHero() {
+    var main = document.getElementById('main');
+    if (!main) return;
+    var nodes = [];
+    var el = main.firstElementChild;
+    while (el && (el.tagName === 'A' || el.tagName === 'H1')) { nodes.push(el); if (el.tagName === 'H1') break; el = el.nextElementSibling; }
+    if (!nodes.length || nodes[nodes.length - 1].tagName !== 'H1') return;
+    var next = nodes[nodes.length - 1].nextElementSibling;
+    if (next && next.tagName === 'P' && next.classList.contains('lead')) nodes.push(next);
+    var hero = document.createElement('div');
+    hero.className = 'page-hero';
+    main.insertBefore(hero, nodes[0]);
+    nodes.forEach(function (n) { hero.appendChild(n); });
+  }
+
   function buildShell() {
     var page = document.body.getAttribute('data-page');
     var top = document.createElement('div');
@@ -44,8 +61,8 @@
         defects.map(function (d) { return DEFECT_LABELS[d]; }).join('; ') + '</div>';
     }
     html += '<a class="skip-link" id="skip-link" href="#main">Skip to main content</a>';
-    html += '<header class="site-header"><div class="brand"><span class="brand-name">Lakeside Pension Plan</span>' +
-      '<span class="brand-sub">Member Portal</span></div><nav aria-label="Main"><ul>';
+    html += '<header class="site-header"><div class="brand"><span class="brand-text"><span class="brand-name">Lakeside Pension Plan</span>' +
+      '<span class="brand-sub">Member Portal</span></span></div><nav aria-label="Main"><ul>';
     NAV.forEach(function (n) {
       var id = 'nav-' + n[1].toLowerCase().replace(/\s+/g, '-');
       html += '<li><a id="' + id + '" href="' + n[0] + '"' + (n[0] === page ? ' aria-current="page"' : '') + '>' + n[1] + '</a></li>';
@@ -219,6 +236,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     buildShell();
+    buildHero();
     document.getElementById('skip-link').addEventListener('click', function (e) {
       e.preventDefault();
       var m = document.getElementById('main');
